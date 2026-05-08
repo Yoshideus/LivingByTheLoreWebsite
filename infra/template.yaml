@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Living By The Lore API (Lambda + API Gateway + DynamoDB)
+
+Parameters:
+  AppUrl:
+    Type: String
+  DiscordClientId:
+    Type: String
+  DiscordClientSecret:
+    Type: String
+    NoEcho: true
+  DiscordRedirectUri:
+    Type: String
+  SessionSecret:
+    Type: String
+    NoEcho: true
+  YoutubeChannelId:
+    Type: String
+  AllowSuggestionUpdate:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+
+Resources:
+  TopicSuggestionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: TopicSuggestions
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: discord_user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: discord_user_id
+          KeyType: HASH
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs20.x
+      Handler: handler.handler
+      CodeUri: ../api/dist
+      MemorySize: 256
+      Timeout: 15
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TopicSuggestionsTable
+      Environment:
+        Variables:
+          NODE_ENV: production
+          APP_URL: !Ref AppUrl
+          # Keep this independent from HttpApi logical resource to avoid circular deps.
+          # The backend does not require its own API URL for runtime behavior.
+          API_BASE_URL: !Ref AppUrl
+          DISCORD_CLIENT_ID: !Ref DiscordClientId
+          DISCORD_CLIENT_SECRET: !Ref DiscordClientSecret
+          DISCORD_REDIRECT_URI: !Ref DiscordRedirectUri
+          SESSION_SECRET: !Ref SessionSecret
+          DDB_REGION: !Ref AWS::Region
+          DDB_TABLE_SUGGESTIONS: !Ref TopicSuggestionsTable
+          COOKIE_SECURE: "true"
+          ALLOW_SUGGESTION_UPDATE: !Ref AllowSuggestionUpdate
+          YOUTUBE_CHANNEL_ID: !Ref YoutubeChannelId
+      Events:
+        AnyRoute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ServerlessHttpApi
+            Path: /{proxy+}
+            Method: ANY
+        RootRoute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ServerlessHttpApi
+            Path: /
+            Method: ANY
+
+  ServerlessHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+        AllowOrigins:
+          - !Ref AppUrl
+        AllowCredentials: true
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  SuggestionsTable:
+    Value: !Ref TopicSuggestionsTable

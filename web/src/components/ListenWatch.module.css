@@ -1,0 +1,130 @@
+.section {
+  margin: 3rem 0;
+  padding-top: 1rem;
+}
+
+.sectionHead {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.blurb {
+  margin: 0 auto;
+  max-width: 36rem;
+  color: var(--text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 45, 31, 0.22);
+  box-shadow: var(--shadow-soft);
+}
+
+.panelTitle {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent-gold);
+}
+
+.embedWrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 106, 79, 0.35);
+  background: #000;
+}
+
+.embedWrap iframe {
+  display: block;
+  border: 0;
+}
+
+.outLink {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-weight: 600;
+}
+
+.recent {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.recentTitle {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.videoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.videoList li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.2);
+}
+
+.videoList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.videoList a {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.videoList a:hover {
+  color: var(--accent-gold);
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.error {
+  margin: 0 0 0.5rem;
+  color: #f5b5b5;
+  font-size: 0.95rem;
+}

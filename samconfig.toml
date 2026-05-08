@@ -1,0 +1,18 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "living-by-the-lore-website"
+resolve_s3 = true
+s3_prefix = "living-by-the-lore"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = [
+  "AppUrl=https://d22fejm0jzrdd.cloudfront.net",
+  "DiscordClientId=1502384770712076329",
+  "DiscordClientSecret=kngBHe2Rz-tNFavx0759sRkO5iBuzT2a",
+  "DiscordRedirectUri=https://d22fejm0jzrdd.cloudfront.net/api/auth/discord/callback",
+  "SessionSecret=QK5UVzsRe12fAvZg6mulnQr16WRQdHZY3T1SKXsaeSBdOMzq09fWKPfGljURZxkPiqDqkEb6CM4zWzCeuAfPxQ==",
+  "YoutubeChannelId=UCzgbJhDOA1uqesKG4bNZg1g",
+  "AllowSuggestionUpdate=true"
+]
