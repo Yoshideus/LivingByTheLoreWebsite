@@ -23,22 +23,22 @@
   color: var(--text-muted);
 }
 
-.embed {
-  margin-bottom: 1rem;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: rgba(5, 6, 7, 0.65);
+.patreonLinks {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
 }
 
-.embed iframe {
-  display: block;
-  border: 0;
+.patreonLinks a {
+  font-weight: 600;
+}
+
+.patreonLinksSep {
+  margin: 0 0.5rem;
+  color: var(--text-muted);
 }
 
 .fallback {
   margin: 0;
-  padding: 1rem 1.25rem;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
@@ -60,4 +60,129 @@
 
 .cta:hover {
   filter: brightness(1.06);
+}
+
+.block {
+  margin-bottom: 1.25rem;
+}
+
+.subheading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+}
+
+.tierGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .tierGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tierCard {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 6, 7, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tierTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.tierName {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tierPrice {
+  font-size: 0.9rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.tierDesc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.tierLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.postList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.postRow {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.25);
+}
+
+.postRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.postTitle {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.postTitle:hover {
+  color: var(--accent-gold);
+}
+
+.postMeta {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.postDate {
+  font-weight: 600;
+}
+
+.postNote {
+  font-style: italic;
+}
+
+.allPostsLink {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+
+.allPostsLink a {
+  font-weight: 600;
 }

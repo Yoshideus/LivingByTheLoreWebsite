@@ -21,6 +21,26 @@ Parameters:
     Type: String
     AllowedValues: ["true", "false"]
     Default: "true"
+  SpotifyClientId:
+    Type: String
+    Default: ""
+  SpotifyClientSecret:
+    Type: String
+    Default: ""
+    NoEcho: true
+  SpotifyShowId:
+    Type: String
+    Default: ""
+  ApplePodcastSearchTerm:
+    Type: String
+    Default: "Living By The Lore"
+  YoutubeApiKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+  ApplePodcastItunesId:
+    Type: String
+    Default: "1508853028"
 
 Resources:
   TopicSuggestionsTable:
@@ -62,6 +82,12 @@ Resources:
           COOKIE_SECURE: "true"
           ALLOW_SUGGESTION_UPDATE: !Ref AllowSuggestionUpdate
           YOUTUBE_CHANNEL_ID: !Ref YoutubeChannelId
+          SPOTIFY_CLIENT_ID: !Ref SpotifyClientId
+          SPOTIFY_CLIENT_SECRET: !Ref SpotifyClientSecret
+          SPOTIFY_SHOW_ID: !Ref SpotifyShowId
+          APPLE_PODCAST_SEARCH_TERM: !Ref ApplePodcastSearchTerm
+          YOUTUBE_API_KEY: !Ref YoutubeApiKey
+          APPLE_PODCAST_ITUNES_ID: !Ref ApplePodcastItunesId
       Events:
         AnyRoute:
           Type: HttpApi

@@ -8,6 +8,14 @@ export function Hero() {
       <h1 id="hero-title" className={styles.title}>
         {siteConfig.showTitle}
       </h1>
+      <img
+        src={"../../public/logo.png"}
+        alt=""
+        className={styles.logoImg}
+        width={400}
+        height={400}
+        decoding="async"
+      />
       <p className={styles.lead}>{siteConfig.tagline}</p>
       <div className={styles.ctas}>
         <a className={styles.primary} href={siteConfig.spotifyUrl}>

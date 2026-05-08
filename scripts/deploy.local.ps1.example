@@ -1,0 +1,12 @@
+# Copy to deploy.local.ps1 (gitignored) and set your values:
+#
+#   Copy-Item scripts/deploy.local.ps1.example scripts/deploy.local.ps1
+#
+# Runs after scripts/deploy.env is merged. Use this to override bucket / CloudFront
+# per machine, or prefer DEPLOY_* keys in deploy.env instead.
+#
+$S3Bucket                 = "your-website-bucket"
+$CloudFrontDistributionId = ""   # optional
+$ViteApiBase               = ""   # optional; same-origin /api if empty
+$SkipNpmInstall            = $false
+$SkipSamDeploy             = $false

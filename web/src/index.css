@@ -1,19 +1,28 @@
 :root {
-  --bg-deep: #050607;
-  --bg-panel: #0b0f0c;
-  --bg-raised: #0f2d1f;
+  --bg-deep: #070504;
+  --bg-panel: #0f0c08;
+  --bg-raised: #1a1209;
   --green-deep: #1b4332;
   --green-mid: #2d6a4f;
   --green-glow: #40916c;
-  --text-primary: #e8edea;
-  --text-muted: #a8b5ad;
-  --accent-gold: #c9a227;
-  --accent-gold-dim: #8a7020;
+  --text-primary: #f2efe6;
+  --text-muted: #c9bfb0;
+  --accent-gold: #d4a574;
+  --accent-gold-dim: #8a6230;
+  --accent-candle: #e8b86a;
   --border-subtle: rgba(45, 106, 79, 0.35);
+  --border-warm: rgba(212, 165, 116, 0.22);
   --font-display: "Cinzel", "Times New Roman", serif;
   --font-body: "Source Sans 3", system-ui, sans-serif;
   --radius: 12px;
-  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 22px 56px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 90px rgba(232, 184, 106, 0.07);
+  --header-offset: 5.25rem; /* fallback; Layout sets pixel value from measured header */
+  --parchment-noise: repeating-linear-gradient(
+    90deg,
+    rgba(232, 220, 196, 0.03) 0 1px,
+    transparent 1px 10px
+  );
 }
 
 *,
@@ -30,15 +39,20 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   line-height: 1.65;
   color: var(--text-primary);
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(45, 106, 79, 0.25), transparent 55%),
-    radial-gradient(ellipse 80% 50% at 100% 50%, rgba(27, 67, 50, 0.12), transparent 50%),
-    linear-gradient(180deg, #060807 0%, #050607 40%, #030403 100%);
+    radial-gradient(ellipse 100% 60% at 50% -15%, rgba(232, 184, 106, 0.12), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 0% 40%, rgba(27, 67, 50, 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 60%, rgba(61, 41, 20, 0.45), transparent 50%),
+    linear-gradient(180deg, #120d08 0%, #070504 38%, #040302 100%);
   background-attachment: fixed;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-offset);
 }
 
 #root {
@@ -52,16 +66,16 @@ a {
 }
 
 a:hover {
-  color: #e4c04a;
+  color: #f0cfa0;
 }
 
 ::selection {
-  background: rgba(201, 162, 39, 0.35);
+  background: rgba(212, 165, 116, 0.35);
   color: var(--text-primary);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--accent-candle);
   outline-offset: 3px;
 }
 

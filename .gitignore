@@ -15,3 +15,9 @@ api/dist/
 
 # aws/sam
 .aws-sam/
+
+# local deploy overrides (copy from scripts/deploy.local.ps1.example)
+scripts/deploy.local.ps1
+
+# deploy env (copy from scripts/deploy.env.example)
+scripts/deploy.env

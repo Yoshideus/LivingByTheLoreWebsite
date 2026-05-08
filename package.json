@@ -8,7 +8,8 @@
     "build": "npm run build -w web",
     "preview": "npm run preview -w web",
     "lint": "npm run lint -w web",
-    "package:api": "cd api && npm install && npm run bundle"
+    "package:api": "cd api && npm install && npm run bundle",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy.ps1"
   },
   "workspaces": [
     "web",

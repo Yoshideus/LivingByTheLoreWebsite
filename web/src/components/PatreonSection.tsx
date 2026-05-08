@@ -2,7 +2,8 @@ import { siteConfig } from "@/site.config";
 import styles from "./PatreonSection.module.css";
 
 export function PatreonSection() {
-  const slug = patreonSlug(siteConfig.patreonUrl);
+  const tiers = siteConfig.patreonTiers ?? [];
+  const posts = siteConfig.patreonRecentPosts ?? [];
 
   return (
     <section id="support" className={styles.section} aria-labelledby="patreon-heading">
@@ -10,41 +11,78 @@ export function PatreonSection() {
         <h2 id="patreon-heading" className={styles.title}>
           Support the tale
         </h2>
-        <p className={styles.body}>
-          Help us keep mapping fictional worlds and hosting deeper conversations. Patrons make guest chapters, better
-          audio, and late-night lore dives possible.
+        <p className={styles.body}>{siteConfig.patreonAboutBlurb}</p>
+        <p className={styles.patreonLinks}>
+          <a href={siteConfig.patreonAboutUrl} target="_blank" rel="noreferrer noopener">
+            About
+          </a>
+          <span className={styles.patreonLinksSep} aria-hidden>
+            ·
+          </span>
+          <a href={siteConfig.patreonMembershipUrl} target="_blank" rel="noreferrer noopener">
+            Membership
+          </a>
+          <span className={styles.patreonLinksSep} aria-hidden>
+            ·
+          </span>
+          <a href={siteConfig.patreonPostsUrl} target="_blank" rel="noreferrer noopener">
+            Posts
+          </a>
         </p>
-        <div className={styles.embed}>
-          {slug && !slug.startsWith("PLACEHOLDER") ? (
-            <iframe
-              title="Patreon creator embed"
-              src={`https://www.patreon.com/embed/${slug}`}
-              width="100%"
-              height="320"
-              loading="lazy"
-              allowTransparency
-            />
-          ) : (
-            <p className={styles.fallback}>
-              Add your Patreon creator slug — embed URL pattern is{" "}
-              <code>patreon.com/embed/yourname</code>. Until then, use the button below.
+
+        {tiers.length > 0 && (
+          <div className={styles.block}>
+            <h3 className={styles.subheading}>Membership</h3>
+            <ul className={styles.tierGrid}>
+              {tiers.map((tier) => (
+                <li key={tier.name} className={styles.tierCard}>
+                  <div className={styles.tierTop}>
+                    <span className={styles.tierName}>{tier.name}</span>
+                    <span className={styles.tierPrice}>{tier.priceLabel}</span>
+                  </div>
+                  <p className={styles.tierDesc}>{tier.description}</p>
+                  <a
+                    className={styles.tierLink}
+                    href={tier.url ?? siteConfig.patreonMembershipUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    View on Patreon
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {posts.length > 0 && (
+          <div className={styles.block}>
+            <h3 className={styles.subheading}>From the patron feed</h3>
+            <ul className={styles.postList}>
+              {posts.map((post) => (
+                <li key={post.url + post.title} className={styles.postRow}>
+                  <a className={styles.postTitle} href={post.url} target="_blank" rel="noreferrer noopener">
+                    {post.title}
+                  </a>
+                  <div className={styles.postMeta}>
+                    <span className={styles.postDate}>{post.dateLabel}</span>
+                    {post.accessNote ? <span className={styles.postNote}>{post.accessNote}</span> : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.allPostsLink}>
+              <a href={siteConfig.patreonPostsUrl} target="_blank" rel="noreferrer noopener">
+                View all posts on Patreon
+              </a>
             </p>
-          )}
-        </div>
+          </div>
+        )}
+
         <a className={styles.cta} href={siteConfig.patreonUrl} target="_blank" rel="noreferrer noopener">
           Become a patron
         </a>
       </div>
     </section>
   );
-}
-
-function patreonSlug(url: string): string | null {
-  try {
-    const u = new URL(url);
-    const seg = u.pathname.replace(/^\//, "").split("/")[0];
-    return seg || null;
-  } catch {
-    return null;
-  }
 }

@@ -2,6 +2,9 @@ import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "
 import { getEnv } from "./env.js";
 import { discordAuthUrl, exchangeCodeForUser } from "./discord.js";
 import { fetchRecentYoutubeVideos } from "./youtube.js";
+import { fetchSpotifyRecentEpisodes, fetchSpotifyShowFollowers } from "./spotify.js";
+import { fetchApplePodcastMetrics, fetchApplePodcastMetricsByItunesId } from "./metrics.js";
+import { fetchYoutubeSubscriberCount } from "./youtubeChannelStats.js";
 import { clearSessionCookie, buildSessionCookie, createSessionToken, verifySessionToken } from "./session.js";
 import { getCookie, json, parseJsonBody, redirect } from "./http.js";
 import { suggestionStore } from "./suggestions.js";
@@ -21,8 +24,82 @@ export async function handler(event: APIGatewayProxyEventV2): Promise<APIGateway
       return json(200, { message: "ok" });
     }
     if (method === "GET" && path === "/youtube/recent") {
-      const items = await fetchRecentYoutubeVideos(env.YOUTUBE_CHANNEL_ID, 6);
+      const items = await fetchRecentYoutubeVideos(env.YOUTUBE_CHANNEL_ID, 8);
       return json(200, { items });
+    }
+    if (method === "GET" && path === "/spotify/recent-episodes") {
+      const showId =
+        event.queryStringParameters?.showId?.trim() || process.env.SPOTIFY_SHOW_ID?.trim() || "";
+      const clientId = process.env.SPOTIFY_CLIENT_ID?.trim() || "";
+      const clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim() || "";
+      if (!clientId || !clientSecret || !showId) {
+        return json(200, { items: [], configured: false });
+      }
+      try {
+        const items = await fetchSpotifyRecentEpisodes(clientId, clientSecret, showId, 15);
+        return json(200, { items, configured: true });
+      } catch {
+        return json(200, { items: [], configured: true, error: "Could not load Spotify episodes" });
+      }
+    }
+    if (method === "GET" && path === "/metrics/summary") {
+      const searchTerm =
+        event.queryStringParameters?.search?.trim() ||
+        process.env.APPLE_PODCAST_SEARCH_TERM?.trim() ||
+        "Living By The Lore";
+      const itunesId =
+        event.queryStringParameters?.itunesId?.trim() || process.env.APPLE_PODCAST_ITUNES_ID?.trim() || "";
+      const showId =
+        event.queryStringParameters?.showId?.trim() || process.env.SPOTIFY_SHOW_ID?.trim() || "";
+      const clientId = process.env.SPOTIFY_CLIENT_ID?.trim() || "";
+      const clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim() || "";
+
+      let spotifyFollowers: number | null = null;
+      if (clientId && clientSecret && showId) {
+        try {
+          spotifyFollowers = await fetchSpotifyShowFollowers(clientId, clientSecret, showId);
+        } catch {
+          spotifyFollowers = null;
+        }
+      }
+
+      let appleAverageRating: number | null = null;
+      let appleUserRatingCount: number | null = null;
+      let appleTrackCount: number | null = null;
+      let appleCollectionViewUrl: string | null = null;
+      try {
+        const apple = itunesId
+          ? await fetchApplePodcastMetricsByItunesId(itunesId)
+          : await fetchApplePodcastMetrics(searchTerm);
+        appleAverageRating = apple.averageUserRating;
+        appleUserRatingCount = apple.userRatingCount;
+        appleTrackCount = apple.trackCount;
+        appleCollectionViewUrl = apple.collectionViewUrl;
+      } catch {
+        /* leave nulls */
+      }
+
+      let youtubeSubscribers: number | null = null;
+      const youtubeApiKey = process.env.YOUTUBE_API_KEY?.trim() || "";
+      const channelId = env.YOUTUBE_CHANNEL_ID?.trim() || "";
+      if (youtubeApiKey && channelId && !channelId.startsWith("PLACEHOLDER")) {
+        try {
+          youtubeSubscribers = await fetchYoutubeSubscriberCount(youtubeApiKey, channelId);
+        } catch {
+          youtubeSubscribers = null;
+        }
+      }
+
+      return json(200, {
+        spotifyFollowers,
+        appleAverageRating,
+        appleUserRatingCount,
+        appleTrackCount,
+        appleCollectionViewUrl,
+        spotifyConfigured: Boolean(clientId && clientSecret && showId),
+        youtubeSubscribers,
+        youtubeSubsConfigured: Boolean(youtubeApiKey && channelId && !channelId.startsWith("PLACEHOLDER"))
+      });
     }
     if (method === "GET" && path === "/auth/discord") {
       return redirect(
